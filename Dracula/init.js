@@ -2526,11 +2526,10 @@ function draculaWatchTrackerIcons()
    `logHTML()` is left alone. */
 function draculaMarkLogEntry(node)
 {
-	if(!node || node.nodeType !== 1 || node.dataset.draculaLog)
+	if(!node || node.nodeType !== 1)
 		return;
 	if(node.childNodes.length !== 1 || node.firstChild.nodeType !== 3)
 		return;
-	node.dataset.draculaLog = "1";
 
 	var text = node.textContent;
 	if(/^={3,}.*={3,}$/.test(text.trim()))
@@ -2550,8 +2549,8 @@ function draculaMarkLogEntry(node)
 	node.appendChild(document.createTextNode(parts[2]));
 }
 
-/* log_history replays the log by re-appending the nodes; the attribute keeps
-   a stamp from splitting twice. */
+/* `log()` rewrites the last entry in place when an error repeats, so entries
+   are watched too; a split entry has two nodes and is not split again. */
 function draculaWatchLog()
 {
 	var lcont = document.getElementById("lcont");
@@ -2562,9 +2561,12 @@ function draculaWatchLog()
 	{
 		records.forEach(function(record)
 		{
-			Array.prototype.forEach.call(record.addedNodes, draculaMarkLogEntry);
+			if(record.target === lcont)
+				Array.prototype.forEach.call(record.addedNodes, draculaMarkLogEntry);
+			else if(record.target.parentNode === lcont)
+				draculaMarkLogEntry(record.target);
 		});
-	}).observe(lcont, { childList: true });
+	}).observe(lcont, { childList: true, subtree: true });
 }
 
 /* Called at file scope: the log paints before allDone. `#lcont` is static
