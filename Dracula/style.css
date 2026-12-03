@@ -1174,7 +1174,9 @@ div#tdetails { background-color: var(--dracula-bg); }
   border: 1px solid color-mix(in srgb, var(--dracula-selection) 55%, transparent);
   border-bottom: none;
   border-radius: 5px 5px 0 0;
-  transition: all 0.15s ease;
+  /* Colors only: the speed graph reads the panel's height as the theme's
+     sheets apply, and an animated tab size leaves the graph short. */
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 body.compact .tabbar li.nav-item a.nav-link {
