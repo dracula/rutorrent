@@ -1,209 +1,117 @@
 # What this theme does
 
-Dracula is the palette. Most of the work is elsewhere: ruTorrent's interface was
-built around small screens and raster sprites, and this theme reworks how it is
-drawn, how it is navigated and what it tells you. Everything below lives in the
-`Dracula/` folder.
+Beyond the Dracula palette, the theme changes how ruTorrent is drawn and how it works from the keyboard.
 
 ## Keyboard control
 
-The whole interface is reachable without a mouse.
+The whole interface works without a mouse. Tab moves between the toolbar, the sidebar, the torrent list, the detail tabs, the status bar and the file list when the Files tab is open. Arrows move inside each of them, and Home and End jump to its ends. Each region keeps its position, so Tab returns to the row you left.
 
-**Regions — toolbar, sidebar, torrent list, detail tabs, status bar, and the
-file list when it is showing.** Tab moves between them, arrows move inside one,
-Home and End jump to its ends. Each region remembers where you were, so Tab
-returns you to the row you left rather than to the top.
+| Key                 | Action                                                       |
+| ------------------- | ------------------------------------------------------------ |
+| `Tab`               | Move between the regions                                     |
+| `← ↑ → ↓`           | Move inside the region                                       |
+| `Home`, `End`       | First or last item in the region                             |
+| `Enter`             | Open or apply the focused item                               |
+| `Space`             | Toggle the selection, or activate                            |
+| `Ctrl-Enter`        | Context menu, or add a filter                                |
+| `Menu`, `Shift-F10` | Context menu                                                 |
+| `Shift-↑ ↓`         | Extend the selection                                         |
+| `Shift-Enter`       | Select a range of filters                                    |
+| `Escape`            | Close the menu and go back; in the list, clear the selection |
+| `F1`                | All of the above, on screen                                  |
 
-| Key                               | Does                                                           |
-| --------------------------------- | -------------------------------------------------------------- |
-| `Tab`                             | Move between the regions                                       |
-| `← ↑ → ↓`                         | Move inside a region                                           |
-| `Enter`                           | Open or apply the focused item                                 |
-| `Space`                           | Toggle selection, or activate                                  |
-| `Ctrl-Enter`, `Menu`, `Shift-F10` | Context menu, as a right click                                 |
-| `Shift-↑ ↓`                       | Extend the selection                                           |
-| `Escape`                          | Close the menu and step back; in the list, clear the selection |
-| `F1`                              | The full list, on screen                                       |
+![The F1 help screen, listing the commands on the left and the navigation keys on the right](./screenshots/keyboard-help.png)
 
-![The F1 help screen, listing the commands on the left and the navigation keys
-on the right](./screenshots/keyboard-help.png)
+Five letters act on the selected torrents: `S` start, `P` pause, `T` stop, `U` reannounce, `R` force recheck. They do nothing while you type in a field or a dropdown, and a recheck of more than one torrent asks first.
 
-Five bare letters act on whatever is selected: **S** start, **P** pause,
-**T** stop, **U** reannounce, **R** force recheck. They are plain letters
-because the mnemonic combinations are taken — Ctrl-P is Settings, Ctrl-O is Add
-Torrent, Ctrl-F is search, and Ctrl-S, Ctrl-R and Ctrl-T belong to the browser.
-Typing into a field or a dropdown never triggers them, and a force recheck of
-more than one torrent asks first.
+Context menus take the arrows too: Right opens a submenu and Left closes it. Commands with a key show it on the right.
 
-Context menus work the same way as under the pointer: arrows walk the items,
-Right opens a submenu, Left closes it. Their shortcuts are printed in the menu
-itself, next to the commands.
+![The torrent context menu, each command with its key on the right](./screenshots/context-menu.png)
 
-![The torrent context menu, each command carrying its shortcut on the
-right](./screenshots/context-menu.png)
+Left and Right scroll the torrent list by whole columns.
 
-The torrent table is wider than its pane, so Left and Right scroll it by whole
-columns and snap to column edges instead of drifting by pixels.
+In the Files tab, Right opens the folder under the cursor and Left goes back out. Shift with the arrows selects a run of entries, and the context menu then sets the priority of all of them. Enter opens a folder, or the context menu of a file. Only a double click downloads a file.
 
-The Files tab takes the same keys, which is what makes its priority menu usable
-without a mouse: arrows walk the entries, Shift-arrows take a run of them, and
-the menu then sets the priority of the whole run at once. Nothing scrolls
-sideways there, so Left and Right walk the tree instead — Right steps into the
-folder under the cursor, Left steps back out.
+Dialogs work from the keyboard too, the task window of Media Info, Spectrogram, Screenshots, Unpack and the torrent creator included. Arrows move between the controls, Tab stays inside a modal dialog, and closing a dialog returns the focus to what opened it. In a text field an arrow leaves the field only from the end of its text, and a dropdown keeps its value while the arrows pass over it.
 
-Enter opens what there is to open: a folder by entering it, and a file by
-offering its menu. A keypress never starts a download — that stays on the double
-click, where it is asked for deliberately.
+## Vector icons
 
-Dialogs take the keyboard as well, which is what carries the plugins with them:
-Media Info, Spectrogram, Screenshots, Unpack and the torrent builder all report
-through one shared window. Arrows walk the controls, Tab circles inside a modal
-window rather than falling through to the page behind it, and closing one hands
-the focus back to whatever opened it. Two rules keep the arrows out of the way
-of the controls: a field gives an arrow up only when the caret reaches the end
-of its text, and a dropdown does not change its value as you pass it.
+The theme ships no image files. Upstream draws its interface from GIF and PNG sprites that blur on a HiDPI screen. Every icon here is an inline SVG in the stylesheets, from [Phosphor Icons](https://phosphoricons.com) (Duotone, MIT), in palette colors: the toolbar, the sidebar, torrent states, files and folders, dialog headers, close buttons, the status bar and the phone's bar.
 
-## No image files
+![The toolbar: actions on the left, search in the middle, the rest on the right](./screenshots/toolbar.png)
 
-**The theme ships no images at all.** Every glyph is an inline SVG in the stylesheet: 80 of them, defined once as custom properties and reused wherever they appear, so one glyph is one definition rather than a copy per site. They come from [Phosphor Icons](https://phosphoricons.com) (Duotone, MIT).
+![The sidebar: views, states, labels, feeds and trackers, each row with its own icon and counts](./screenshots/sidebar.png)
 
-Upstream draws its interface from GIF and PNG sprites, fixed in size and blurred
-on a HiDPI screen. Here everything is vector: the toolbar, the sidebar, torrent
-status, file and directory rows, dialog headers, close buttons, the status bar,
-the mobile navbar. Sharp at any zoom, and every glyph takes its colour from the
-palette instead of carrying its own.
+The startup screen shows three dots that pulse in CSS. The activity indicator in the toolbar turns while ruTorrent waits for the server, and its tooltip says Waiting or Idle.
 
-![The toolbar: actions on the left, search in the middle, the rest on the
-right](./screenshots/toolbar.png)
+## Torrent states
 
-![The sidebar: views, states, labels, feeds and trackers, each row with its own
-icon and counts](./screenshots/sidebar.png)
+Upstream has no icon for a stopped torrent and picks one by its progress. The theme adds a stopped icon in Comment.
 
-Both loading indicators are drawn too. The startup cover spins three dots in
-CSS, and the toolbar's activity indicator is a web that stands still while the
-UI is idle and turns while it waits on the server — the motion is the signal,
-and hovering it says which of the two it is doing.
+Errors from a tracker announce show as warnings in Orange, and so do releases that the rutracker_check plugin reports as taken down. Every other error stays Red.
 
-## A list that says what state a torrent is in
+The quiet status icons are drawn in Comment, and in Purple on a selected row, so the selection does not hide them.
 
-Upstream picks a torrent's icon by percentage, so a stopped download and a
-stopped seed show either an alarm or praise, and nothing says "stopped". This
-theme adds the state: a square inside a circle, drawn in Comment rather than
-Orange, because a stopped torrent is not a problem.
+![Five rows, one per state: seeding, downloading, stopped, an rTorrent error in red and a tracker warning in orange](./screenshots/torrent-states.png)
 
-The error flag is split by what it actually means. rTorrent's own errors stay
-red. Announce noise — a tracker that did not answer, a release the tracker check
-believes is gone — reads as a warning instead, because it is not the same class
-of event as a torrent that cannot write to disk.
+![The torrent list, with progress bars, ratios and every column](./screenshots/torrent-list.png)
 
-Status icons keep their contrast wherever the row goes. The quiet ones are painted through a mask, in Comment on a plain row and in Purple on a selected one, so a selection does not swallow them.
+## Files colored by kind
 
-![Five rows, one per state: seeding, downloading, stopped, an rTorrent error in
-red and announce noise in orange](./screenshots/torrent-states.png)
+The Files tab colors each entry by its kind. Folders are Orange and the parent folder is Comment. Files take their kind from the extension: archives Yellow, disc images Cyan, video Purple, audio Green, images Pink, documents Comment. Other files keep the plain file icon. Each kind has its own glyph as well, so the color is not the only cue.
 
-![The torrent list, with progress bars, ratios and every
-column](./screenshots/torrent-list.png)
+Upstream draws file icons only in the tree view. The theme draws them in the flat view too.
 
-## Files, coloured by what they are
+![The Files tab as a tree: the parent folder, a nested folder and files colored by kind](./screenshots/files-tree.png)
 
-The Files tab paints each entry by what it is, so the eye finds a folder, an
-archive or the way back up without reading a word: a directory in Orange, the
-parent in Comment, and seven kinds taken from the extension — archive yellow,
-disc cyan, video purple, audio green, image pink, document Comment. An extension
-the theme has no answer for keeps the plain document, and nothing rests on
-colour alone: each kind has its own glyph as well.
-
-The flat view has icons at all for the first time — upstream draws them only in
-the tree — so a file reads the same whichever view is on.
-
-![The Files tab as a tree: the way up, a nested folder and files coloured by
-kind](./screenshots/files-tree.png)
-
-![The same files as a flat list, full paths, one colour per
-kind](./screenshots/files-list.png)
+![The same files as a flat list with full paths, one color per kind](./screenshots/files-list.png)
 
 ## One row height
 
-Every list in the interface sits on the same grid: **30px per row**, and 26px
-with ruTorrent's compact mode on. The torrent list, table headings, the sidebar
-and its section headings, the detail tabs and the General tab's fields all land
-on it, so the eye reads one rhythm down the page rather than four.
+Every list has 30px rows, and 26px with ruTorrent's compact mode on: the torrent list and its headings, the sidebar and its section headings, the detail tabs and the fields of the General tab. Table headings are as tall as the rows under them.
 
-Table headings are exactly as tall as the rows beneath them and are told apart
-by their paint alone.
+## Type
 
-## Typography
+The interface is set in Inter at 14px. Upstream sets the page and every form control in 11px Tahoma. Hashes and paths are set in JetBrains Mono. Both fonts ship with the theme as `woff2` subsets with their OFL licenses, so nothing loads from a CDN.
 
-**The interface is set at 14px.** Upstream puts the whole page — body, inputs,
-selects, buttons and textareas — at 11px Tahoma, which is small on a screen made
-this decade. Every one of those gets the new size, so a field does not sit at
-11px beside a 14px label.
+## Notifications
 
-Inter for the interface and JetBrains Mono for hashes and paths, both bundled as
-`woff2` in 13 subsets with their OFL licences. Nothing is fetched from a CDN and
-nothing depends on what the machine has installed.
+Errors, warnings, successes and information notices each have their own tint and icon.
 
-## Notifications that say which kind they are
-
-The four kinds ruTorrent raises — error, warning, success, information — are
-tinted apart and each carries the Phosphor circle for its own state, so a
-glance at the corner is enough. They stack in the bottom right, clear of the
-status bar.
-
-![Four notifications stacked: error, warning, success and
-information](./screenshots/notifications.png)
+![Four notifications stacked: error, warning, success and information](./screenshots/notifications.png)
 
 ## On a phone
 
-**ruTorrent's mobile plugin, and therefore this half of the theme, needs
-ruTorrent 5.3.10 or newer** — the plugin does not exist below it. The desktop
-floor stays 5.0.0.
+The theme also styles ruTorrent's mobile plugin, which needs ruTorrent 5.3.10 or newer: the list, the filters, the torrent screen, the settings and the bar along the bottom. The file list is colored by kind as on the desktop.
 
-The plugin brings its own interface and the theme follows it there: the list,
-the filters, the torrent screen, the settings, and the bar along the bottom. The
-file list is coloured by kind exactly as the desktop's is.
-
-Both palettes are carried. Dracula is the default, and Alucard — the light
-palette from the same specification — is what the plugin's Light setting gets,
-rather than an inversion of the dark one.
+Dracula is the default. The plugin's Light setting gets Alucard, the light palette of the Dracula specification.
 
 ![The torrent list on a phone in Dracula](./screenshots/mobile-dracula.png)
 
 ![The same list in Alucard, the light palette](./screenshots/mobile-alucard.png)
 
-![A torrent on a phone: progress, fields, and the bar switched to
-actions](./screenshots/mobile-torrent.png)
+![A torrent on a phone: progress, fields, and the bar switched to actions](./screenshots/mobile-torrent.png)
 
-![The file list on a phone, coloured by kind like the
-desktop's](./screenshots/mobile-files.png)
+![The file list on a phone, colored by kind like the desktop's](./screenshots/mobile-files.png)
 
-![The filter panel: states, labels and trackers with
-counts](./screenshots/mobile-filters.png)
+![The filter panel: states, labels and trackers with counts](./screenshots/mobile-filters.png)
 
-![The phone's settings: rate limits, theme, accent and the server
-block](./screenshots/mobile-settings.png)
+![The phone's settings: rate limits, theme, accent and the server block](./screenshots/mobile-settings.png)
 
-![Adding a torrent from a phone, by file or by
-URL](./screenshots/mobile-add.png)
+![Adding a torrent from a phone, by file or by URL](./screenshots/mobile-add.png)
 
 ![Quick search on a phone](./screenshots/mobile-search.png)
 
 ## Details
 
-- **Clicking the empty part of the torrent list clears the selection**, as Escape does inside the list.
-- **Every table aligns its columns by one rule**: sizes and speeds on the right, every other column on the left, each heading on the edge of its values.
-- **Status bar sections explain themselves on hover** — disk space, CPU, open
-  connections, torrent counts, listening port.
-- **Dialogs are laid out for a landscape screen** rather than stacked into a
-  column, and the ones that hold long lists were widened.
-- **Seven breakpoints** carry the layout down to a phone, where the toolbar
-  collapses into a navbar.
-- **The theme checks itself on load.** Its stylesheets carry a version stamp
-  that the script compares against its own, so a browser serving a cached
-  stylesheet from an older release says so instead of rendering half-broken.
+- Clicking the empty part of the torrent list clears the selection.
+- Sizes and speeds align right in every table, and other columns align left with their headings.
+- Status bar cells explain themselves on hover: disk space, CPU load, torrent counts, open connections and the listening port.
+- The Add Torrent, bulk add, torrent creator and Rules Manager dialogs are wider than upstream's.
+- Below 768px the toolbar folds into a panel, and below 992px the status bar cells shrink to their icons.
+- The theme checks its stylesheets on load. When the browser serves one cached from another release, a notification names it.
 
-![The status bar: disk, CPU, counts, rates with their limits, connections and
-the listening port](./screenshots/status-bar.png)
+![The status bar: disk, CPU, counts, rates with their limits, connections and the listening port](./screenshots/status-bar.png)
 
 ![The Settings dialog, General](./screenshots/settings.png)
 
@@ -213,17 +121,8 @@ the listening port](./screenshots/status-bar.png)
 
 ![The Trackers tab](./screenshots/trackers.png)
 
-## What it needs
+## Requirements
 
-**ruTorrent 5.0.0 or newer.** The phone interface needs **5.3.10**, where
-ruTorrent's mobile plugin first appears.
+ruTorrent 5.0.0 or newer. The phone interface needs 5.3.10, the first release with the mobile plugin.
 
-No dependencies, no configuration.
-
-## Under the hood
-
-Plain CSS and one script. No build step, no preprocessor, no framework. Copy the
-folder into ruTorrent and pick it in Settings.
-
-Every colour comes from the Dracula palette, declared once as custom properties.
-No literal is written anywhere else.
+The theme is plain CSS and one script, with no dependencies and no settings. Every color comes from the Dracula palette.
