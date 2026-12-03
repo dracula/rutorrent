@@ -1,28 +1,14 @@
-// Dev-time only. Nothing here reaches the shipped theme.
-//
-// Written as .mjs rather than .stylelintrc.json so each rule turned off can
-// carry its reason.
-//
-// The base is stylelint-config-recommended, not -standard: -standard adds ~30
-// formatting rules that argue with two things this theme cannot change - its
-// own deliberate hand formatting (`div#t div#add {background: ...;
-// background-size: 28px;}` is two declarations on one line, on purpose) and
-// upstream's class names, which are not kebab-case and not the theme's to
-// rename (.Status_Paused, .Icon_File, .Cell0, .noty_bar). -recommended is the
-// correctness-only set: every rule in it is a real error.
+// Dev-time only. The base is -recommended, the correctness rules; -standard adds
+// formatting rules that fight the hand formatting and upstream's class names.
 export default {
 	extends: "stylelint-config-recommended",
 	rules: {
-		// Fires constantly and legitimately in an override theme: upstream's
-		// source order dictates this one, so a low-specificity selector routinely
-		// has to come after a high-specificity one.
+		// Upstream's source order often puts a low-specificity selector after a high
+		// one, and this theme has to follow it.
 		"no-descending-specificity": null,
 
-		// Off deliberately. This theme overrides a UI that writes inline styles,
-		// and !important is the only thing that outranks inline, so a warning
-		// per use is a wall to skim past rather than a signal. The count is
-		// guarded instead by a ratchet in tests/integrity.test.mjs, which fails
-		// when it grows.
+		// Upstream writes inline styles and only !important outranks them, so a warning
+		// per use is noise. IMPORTANT_BUDGET in tests/stylesheets.test.mjs caps the count.
 		"declaration-no-important": null,
 
 		"declaration-block-no-duplicate-properties": [

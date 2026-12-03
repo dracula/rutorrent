@@ -5,8 +5,7 @@ import assert from "node:assert/strict";
 import { css, read, selectorOwners, withoutComments } from "./theme-files.mjs";
 
 // --- !important does not creep ---
-// A ratchet, not a limit: lower a budget when a use goes. Raising one takes
-// an argument in the commit message.
+// Budgets only fall: lower one when a use goes, and justify a raise in the commit.
 const IMPORTANT_BUDGET = {
 	// Seven are the file-type icons: `.stable-icon` clears the image from a
 	// later sheet.
