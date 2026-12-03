@@ -1,14 +1,9 @@
-/* Dracula Theme for ruTorrent — the mobile plugin's interface
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - the mobile plugin's interface
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
- * `plugins/mobile` disables the theme plugin and loads Bootstrap, its own sheet
- * and plugins.css, in that order, so these rules outrank the plugin's without
- * !important. Element rules go under `#mainContainer`, which only the plugin's
- * interface has.
- *
- * The accent goes through `--bs-primary`: `applyAccentColor` writes an inline
- * `--mobile-accent` for any other pick, which then wins.
+ * Loads after Bootstrap and the plugin's sheet, scoped by `#mainContainer`. The
+ * accent is `--bs-primary`; other picks arrive inline as `--mobile-accent` and win.
  */
 
 /* `:has(#mainNavbar)`, because this sheet loads on the desktop too. */
@@ -83,9 +78,8 @@
   --mobile-stripe: var(--dracula-stripe);
 }
 
-/* `applyTheme` resolves Light, Dark and System to `data-bs-theme`. A name added
-   to one block must be added to the other: a property that resolves to nothing
-   drops the declaration that reads it. */
+/* `applyTheme` maps Light, Dark and System to `data-bs-theme`. Both blocks need
+   the same names: a missing one drops every declaration that reads it. */
 :root[data-bs-theme="dark"]:has(#mainNavbar) {
   --variant-bg: var(--dracula-bg);
   --variant-rgb-bg: var(--dracula-rgb-bg);
@@ -201,9 +195,8 @@
   accent-color: var(--variant-purple);
 }
 
-/* `.input-append` is Bootstrap 3's name, which Bootstrap 5 does not define.
-   The plugin floats the field and writes its width inline; a flex row ignores
-   both. */
+/* Bootstrap 5 does not define Bootstrap 3's `.input-append`. A flex row ignores
+   the float and the inline width the plugin gives the field. */
 #mainContainer .input-append {
   display: flex;
   align-items: stretch;
@@ -402,9 +395,8 @@
   margin-right: auto;
 }
 
-/* Subgrid shares the three columns between the two rows; `display: contents`
-   would gather both icons at the end. The width is reserved, so the bar does
-   not move as rates come and go. */
+/* Subgrid shares three columns across both rows; `display: contents` would put
+   both icons at the end. Reserved width keeps the bar still as rates change. */
 #mainContainer #mainNavbar .nav > li:last-child {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -456,9 +448,8 @@
   line-height: 17px;
 }
 
-/* `.navbar-inverse` is on the `<nav>` and on the `<ul>`, so both take the
-   surface. The plugin replaces only the bottom padding with the safe-area
-   inset. */
+/* `.navbar-inverse` is on both the `<nav>` and the `<ul>`, so both take the
+   surface. The plugin sets only the bottom padding, to the safe-area inset. */
 #mainContainer #mainNavbar {
   border-top: 1px solid var(--variant-selection);
   padding-top: 4px;
@@ -480,9 +471,8 @@
   color: var(--variant-fg);
 }
 
-/* A flex row lets the tracker message scroll inside itself instead of wrapping
-   the row. A flex container drops the white space between the parts, so the
-   gap puts it back. */
+/* In a flex row the tracker message scrolls inside itself instead of wrapping
+   the row. Flex drops the white space between the parts; the gap restores it. */
 #mainContainer #torrentsList #list span {
   display: flex;
   column-gap: 0.25em;

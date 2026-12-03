@@ -4,7 +4,7 @@
 // carry its reason.
 //
 // The base is stylelint-config-recommended, not -standard: -standard adds ~30
-// formatting rules that argue with two things this theme cannot change — its
+// formatting rules that argue with two things this theme cannot change - its
 // own deliberate hand formatting (`div#t div#add {background: ...;
 // background-size: 28px;}` is two declarations on one line, on purpose) and
 // upstream's class names, which are not kebab-case and not the theme's to

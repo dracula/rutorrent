@@ -49,7 +49,7 @@ test("the !important budget is not stale", () => {
 		assert.equal(
 			found,
 			budget,
-			`${name} now has ${found} uses, budget says ${budget} — lower it`,
+			`${name} now has ${found} uses, budget says ${budget} - lower it`,
 		);
 	}
 });
@@ -63,7 +63,7 @@ const CROSS_FILE_ALLOWED = new Map([
 	],
 	[
 		"#StatusBar",
-		"background must load after the plugin sheets, layout need not — see the notes at both rules",
+		"background must load after the plugin sheets, layout need not - see the notes at both rules",
 	],
 ]);
 
@@ -101,7 +101,7 @@ test("every inline SVG data URI decodes to a well-formed svg element", () => {
 			const raw = m[1];
 			assert.ok(
 				!raw.includes("#"),
-				`${name}: an inline SVG contains a raw # — it must be %23, or the URL truncates there`,
+				`${name}: an inline SVG contains a raw # - it must be %23, or the URL truncates there`,
 			);
 			let decoded;
 			assert.doesNotThrow(() => {
@@ -118,6 +118,6 @@ test("every inline SVG data URI decodes to a well-formed svg element", () => {
 	// nothing.
 	assert.ok(
 		count > 40,
-		`only ${count} inline SVGs found — the pattern is probably wrong`,
+		`only ${count} inline SVGs found - the pattern is probably wrong`,
 	);
 });

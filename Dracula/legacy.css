@@ -1,10 +1,9 @@
-/* Dracula Theme for ruTorrent — releases below 5.2.0
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - releases below 5.2.0
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
- * Every rule is keyed to `.stable-head`, which exists only below 5.2.0, so none
- * reaches a newer table. Imported last, from plugins.css, to outrank the
- * upstream sheets.
+ * Every rule keys to `.stable-head`, which exists only below 5.2.0. Imported
+ * last, from plugins.css, to outrank the upstream sheets.
  */
 
 /* Upstream paints the heading with a raster gradient. */
@@ -103,9 +102,8 @@
 
 /* === The context menu === */
 
-/* 5.2.0 rebuilt `.CMenu`. Below it the list is a fixed gray, the items float at
-   150px and the tick is a GIF. The menu is appended to the body, so the rules
-   key on `body:has(.stable-head)`. */
+/* Below 5.2.0 `.CMenu` is a fixed gray, its items float at 150px and the tick is
+   a GIF. The menu is a child of `body`, hence `body:has(.stable-head)`. */
 body:has(.stable-head) ul.CMenu {
   width: auto;
   padding: 0.25rem 0;

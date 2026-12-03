@@ -142,6 +142,6 @@ body:
     attributes:
       label: Plugins you have installed
       description: >
-        Only if the problem involves something a plugin draws — a status bar
+        Only if the problem involves something a plugin draws - a status bar
         cell, a detail tab, a column.
       placeholder: "diskspace, cpuload, tracklabels, seedingtime"

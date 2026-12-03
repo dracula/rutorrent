@@ -1,6 +1,6 @@
 /*
- * Dracula Theme for ruTorrent — behaviour
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+ * Dracula Theme for ruTorrent - behavior
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
  * ruTorrent inlines this file into its PHP response, so it cannot go stale, and
@@ -37,9 +37,8 @@ function draculaStampedVersion(name)
 		.getPropertyValue(name).trim().replace(/^["']|["']$/g, "");
 }
 
-// ruTorrent serves the sheets under its own version, so a theme update keeps
-// their URL, while this file is inlined and cannot go stale. `enabled` is the
-// flag the mobile plugin clears through `disable()`.
+// ruTorrent versions the sheets by its own release, so they keep their URL; this
+// file is inlined. The mobile plugin clears `enabled` through `disable()`.
 function draculaThemeSwitchedOff()
 {
 	var theme = (window.thePlugins && typeof thePlugins.get === "function")
@@ -65,7 +64,7 @@ function draculaCheckVersions()
 	   disabled theme is not a stale one. */
 	if(stale.length && !draculaThemeSwitchedOff())
 	{
-		var msg = "Dracula theme " + DRACULA_VERSION + ": stylesheet mismatch — " +
+		var msg = "Dracula theme " + DRACULA_VERSION + ": stylesheet mismatch - " +
 			stale.join(", ") + ". Reload with Ctrl+Shift+R; if that does not " +
 			"fix it, the theme files are from different releases.";
 		// noty falls back to the Log tab when `$.noty` is absent.
@@ -109,10 +108,8 @@ function draculaRatioLimit(width, height)
 	return Math.max(1, Math.min(byArea, bySide));
 }
 
-/* flot's Canvas reads devicePixelRatio once, and its resize() skips when the
-   CSS size is unchanged, so a zoom leaves the buffer at the old ratio. flot
-   hands the class to plugin init() as `classes.Canvas`. Registered at module
-   scope, so the plots the plugins create still get it. */
+/* flot's Canvas reads devicePixelRatio once and resize() skips an equal size, so
+   a zoom keeps the old ratio. Module scope, so the plugins' plots get it too. */
 if(typeof $ !== "undefined" && $.plot && $.plot.plugins)
 {
 	$.plot.plugins.push({
@@ -172,9 +169,8 @@ function draculaResizeAllPlots()
 	});
 }
 
-/* A density change fires no resize event; a media query on the ratio does,
-   re-armed each time. Module scope: a collected MediaQueryList stops
-   delivering events. */
+/* Density changes fire no resize; a media query on the ratio does, re-armed each
+   time. Module scope, since a collected MediaQueryList stops firing. */
 var draculaRatioQuery = null;
 
 function draculaOnPixelRatioChange()
@@ -228,9 +224,7 @@ function draculaWatchVisualViewport()
 }
 
 /* === Reading the palette ===
-   Each color is resolved by applying the name to an element: the declared
-   text of a `color-mix()` is its own source, which upstream's parser cannot
-   read. */
+   Colors resolve through an element, since upstream cannot parse `color-mix()`. */
 
 /* The `transparent` fallback tells a missing palette from a real color. */
 function draculaPaletteChannels(name)
@@ -267,9 +261,9 @@ function draculaPaletteColor(name, fallback)
    `dxSTable.prototype.create` runs. Only a resolved answer is cached. */
 function draculaPaletteBackground(name, fallback)
 {
-	var colour = new RGBackground();
+	var color = new RGBackground();
 	var resolved = null;
-	Object.defineProperty(colour, "channels", {
+	Object.defineProperty(color, "channels", {
 		get: function()
 		{
 			if(!resolved)
@@ -278,12 +272,11 @@ function draculaPaletteBackground(name, fallback)
 		},
 		set: function() {}
 	});
-	return colour;
+	return color;
 }
 
-/* Recolors the bars drawn before the palette arrived: upstream rewrites a
-   progress cell only when its value changes. The container is the element
-   `create` was handed; `table.dCont` is a jQuery object from 5.2.0. */
+/* Recolors bars drawn before the palette: upstream rewrites a progress cell only
+   on a value change. The container is `create`'s; `table.dCont` is jQuery from 5.2.0. */
 function draculaRepaintProgress(ele, table, attempt)
 {
 	if(!draculaPaletteChannels("--dracula-progress-start"))
@@ -311,9 +304,8 @@ function draculaRepaintProgress(ele, table, attempt)
 
 /* === Status bar meters === */
 
-/* The plugin interpolates between prgStartColor and prgEndColor and writes
-   the result inline. By allDone the meter has drawn itself once in upstream's
-   colors, so it is repainted. */
+/* The plugin writes a blend of prgStartColor and prgEndColor inline, and by
+   allDone has drawn the meter once in upstream's colors, so it is repainted. */
 function draculaRecolorMeter(name, elementId, startName, endName)
 {
 	var plg = thePlugins.get(name);
@@ -701,11 +693,8 @@ function draculaSpeedClickOpensMenu(el)
 	});
 }
 
-// Keyboard access to the context menus. Upstream binds `focus -> blur()` to
-// every command and rebuilds the menu on each open, so the hook is the
-// opening. Each level is walked separately, and submenus open through
-// upstream's `openSubmenu` and `closeSubmenu`, which read only
-// `currentTarget`.
+// Context menu keys. Upstream blurs each command on focus and rebuilds the menu on
+// every open, so the hook is the opening; `openSubmenu` reads only `currentTarget`.
 var draculaMenuOpener = null;
 
 function draculaMenuItems(menu)
@@ -1100,9 +1089,8 @@ function draculaWatchDialogs()
 	// Captured, so the window has the keys before a region's own keydown.
 	document.addEventListener("keydown", draculaDialogKeys, true);
 
-	// Upstream turns Enter anywhere in a window into a click on OK, except in a
-	// textarea. Caught on the way down for lists and buttons; Enter in a field
-	// still submits.
+	// Upstream makes Enter outside a textarea click OK. Lists and buttons catch it
+	// on the way down; Enter in a field still submits.
 	document.addEventListener("keypress", function(ev)
 	{
 		if(ev.key !== "Enter" || !draculaDialogStack.length)
@@ -1179,9 +1167,8 @@ function draculaMenuIsOpen()
 	return !!(window.theContextMenu && theContextMenu.obj && theContextMenu.obj.is(":visible"));
 }
 
-// Upstream's document mouseup skips `top-menu-item`, so a second click
-// rebuilds the menu instead of closing it. Captured, to head off the
-// element's own handler.
+// Upstream's document mouseup skips `top-menu-item`: a second click rebuilds the
+// menu instead of closing it. Capturing runs ahead of the element's handler.
 function draculaMenuButtonToggles(button)
 {
 	if(!button || button.getAttribute("data-dracula-toggle"))
@@ -1329,9 +1316,8 @@ function draculaFillKeyHelp()
 	row.appendChild(movement);
 }
 
-// Upstream places `span.htkey` and never fills it. Matched on text, since
-// plugins insert commands. `dxSTable.keyEvents` binds only Delete, Ctrl-A and
-// Ctrl-Z.
+// Upstream places `span.htkey` and never fills it; matched on text, as plugins
+// insert commands. `dxSTable.keyEvents` binds only Delete, Ctrl-A and Ctrl-Z.
 function draculaFillMenuHotkeys(menu)
 {
 	if(!window.theUILang)
@@ -1416,9 +1402,8 @@ function draculaTrimEllipsis(text)
 	return trimmed || text;
 }
 
-/* Below 768px Add, Create and Remove share a row, so their shared noun is
-   dropped. It is derived from what the Add and Create labels share; where
-   they share nothing, the label clips. */
+/* Below 768px Add, Create and Remove share a row, so the noun the Add and Create
+   labels share is dropped. With nothing shared, the label clips. */
 function draculaShortenMenuLabels()
 {
 	var lang = window.theUILang || {};
@@ -1555,9 +1540,8 @@ function draculaStatusBarKeys()
 	});
 }
 
-// ruTorrent blurs the toolbar buttons and plugin tabs on focus: an inline
-// `onfocus` in index.html, and a jQuery handler from `addButtonToToolbar` and
-// `attachPageToTabs`. Both are undone.
+// Undoes the blur on focus of toolbar buttons and plugin tabs: index.html's inline
+// `onfocus`, and the handler of `addButtonToToolbar` and `attachPageToTabs`.
 var draculaFocusThieves = "#t a.nav-link, #tabbar li.nav-item a";
 
 function draculaUnblur(nodes)
@@ -1575,9 +1559,8 @@ function draculaRestoreKeyboardFocus()
 	draculaUnblur($(draculaFocusThieves));
 }
 
-// Five regions: Tab moves between them and the arrows within, through a
-// roving tabindex. A text field keeps Left and Right and moves on Up and Down;
-// a select the reverse.
+// Five regions with a roving tabindex: Tab between them, arrows within. Text
+// fields keep Left and Right and move on Up and Down; selects the reverse.
 
 // Arrow order follows the screen, not the markup: the toolbar's zones are
 // reordered by `order`. Bucketing by row keeps the comparator transitive.
@@ -1626,8 +1609,7 @@ function draculaRovingSync(container, itemSelector, preferred)
 }
 
 // options.preferred(items): which control holds the stop first.
-// options.activate(el, ev): what Enter and Space do; without it a link's own
-// click runs.
+// options.activate(el, ev): what Enter and Space do; default is a link's click.
 function draculaRovingGroup(container, itemSelector, options)
 {
 	if(!container || container.getAttribute("data-dracula-roving"))
@@ -1753,14 +1735,12 @@ function draculaSyncTabRoles()
 	});
 }
 
-// The sidebar's `panel-label`s have no focusable node, so the region is built
-// here. Selection runs on mousedown, not click, so Enter and Space dispatch
-// mousedown with the modifiers.
+// Sidebar `panel-label`s have no focusable node, so the region is built here.
+// They select on mousedown, so Enter and Space dispatch it with the modifiers.
 function draculaLabelActivate(label, ev)
 {
-	// Ctrl goes as `metaKey`: on macOS upstream holds a ctrl press for the
-	// mouseup that tells a right click, and a key sends none. The label reads
-	// either key as the same flag.
+	// Ctrl goes as `metaKey`: on macOS upstream waits after a ctrl press for a
+	// right-click mouseup that keys never send. The label reads both alike.
 	label.dispatchEvent(new MouseEvent("mousedown", {
 		bubbles: true,
 		button: 0,
@@ -1800,10 +1780,8 @@ function draculaSyncSidebarRoles()
 		save.setAttribute("aria-label", "Save current filters as a view");
 }
 
-// The torrent and file lists are virtualized, so the container holds the tab
-// stop and aria-activedescendant names the row. Selection goes through
-// upstream's `selectRow`, which reads only the row's id and carries the range
-// and toggle model.
+// Virtualized lists: the container holds the tab stop and aria-activedescendant
+// names the row. Upstream's `selectRow` needs only the id and keeps range and toggle.
 function draculaTable(key)
 {
 	return (window.theWebUI && theWebUI.tables && theWebUI.tables[key])
@@ -1829,9 +1807,8 @@ function draculaShownBefore(table, id)
 	return count;
 }
 
-// Opens through upstream's path with `which: 3`, as a right click does, so
-// `selectRow` keeps a multi-row selection. `theContextMenu.show` keeps the
-// menu inside the window.
+// Opens with `which: 3`, as a right click, so `selectRow` keeps a multi-row
+// selection; `theContextMenu.show` keeps the menu inside the window.
 function draculaRowMenu(container, table, id)
 {
 	if(!table || !id)
@@ -1901,9 +1878,8 @@ function draculaScrollColumn(direction, scroller, table)
 	scroller.scrollLeft = Math.max(0, Math.min(target, limit));
 }
 
-// The file tree never overflows, so the sideways keys step in and out
-// through upstream's `ondblclick`, which declines a file. The way up is found
-// by `..` in the name column, not by its id.
+// The file tree never overflows, so the sideways keys step through `ondblclick`,
+// which declines files. The way up is `..` in the name column, not an id.
 function draculaFileTreeStep(direction, host, table)
 {
 	if(typeof table.ondblclick !== "function")
@@ -1967,11 +1943,8 @@ function draculaSyncTableHosts()
 	draculaTableHosts.forEach(function(claim) { claim(); });
 }
 
-// The scroll body is the tab stop: Chrome makes a scroll container with no
-// focusable child a stop by itself, and the container keeps its own role.
-// Options: `label` names the region; `sideways(direction, host, table)`
-// answers whether it replaced the rows; `open` is what Enter does, by default
-// `ondblclick`.
+// The scroll body is the tab stop; Chrome makes it one anyway. Enter runs `open`,
+// default `ondblclick`; `sideways` returns whether it replaced the rows.
 function draculaTableKeys(containerId, key, options)
 {
 	var container = document.getElementById(containerId);
@@ -2256,9 +2229,8 @@ function draculaTableKeys(containerId, key, options)
 	});
 }
 
-// Upstream reveals `#ind` once a request has waited 500ms. The class follows
-// that and comes off at the end of a turn, so the web never snaps back. Not
-// driven from `ajaxStart`: ruTorrent polls every few seconds.
+// The class follows `#ind`, shown after a 500ms wait, and leaves at the end of a
+// turn, so the web never snaps back. `ajaxStart` would fire on every poll.
 function draculaWatchLoadingIndicator()
 {
 	var ind = document.getElementById("ind");
@@ -2295,9 +2267,8 @@ function draculaWatchLoadingIndicator()
 	}).observe(ind, { attributes: true, attributeFilter: ["style"] });
 }
 
-// index.html declares the tab icon in thirteen links; they are replaced with
-// one inline SVG drawn from the palette. The letterform is traced from
-// upstream's favicon.
+// Replaces the thirteen tab icon links of index.html with one inline SVG in the
+// palette, its letterform traced from upstream's favicon.
 var draculaLetterR =
 	"M120 29C111 29 96 31 87 33C85 34 82 34 81 35C75 36 72 37 68 38C65 39 64 39 61 40" +
 	"C58 40 57 41 55 42C54 42 53 43 53 43C52 43 50 44 49 44C46 45 45 46 43 47" +
@@ -2521,9 +2492,8 @@ function draculaWatchTrackerIcons()
 	});
 }
 
-/* Upstream writes every log line as one `span.std` text node, so the stamp
-   gets an element and the separators a class. A span with markup from
-   `logHTML()` is left alone. */
+/* Upstream writes each log line as one `span.std` text node, so the stamp gets an
+   element and the separators a class; `logHTML()` spans are left alone. */
 function draculaMarkLogEntry(node)
 {
 	if(!node || node.nodeType !== 1)
@@ -2573,9 +2543,8 @@ function draculaWatchLog()
    markup. */
 draculaWatchLog();
 
-/* Firefox reserves the list's scrollbar column on a first load and paints no
-   bar until a style recalculation; hiding and showing the scroller forces
-   one. */
+/* On a first load Firefox reserves the list's scrollbar column but paints no bar
+   until a style recalc, which hiding and showing the scroller forces. */
 function draculaNudgeListScrollbar()
 {
 	var body = document.querySelector("#List div.stable-body");
@@ -2764,9 +2733,8 @@ plugin.allDone = function()
 	draculaCheckVersions();
 }
 
-// Keys for five torrent actions. Bare letters, since the mnemonic Ctrl
-// letters are taken. Held off while typing, as upstream holds Delete;
-// `select` and contenteditable are added because these keys are letters.
+// Five torrent actions on bare letters, since the Ctrl ones are taken. Off while
+// typing, as upstream's Delete is, plus in `select` and contenteditable.
 var draculaTorrentActions = [
 	["s", "start",         "Start the selected torrents"],
 	["p", "pause",         "Pause the selected torrents"],
@@ -2828,9 +2796,8 @@ function draculaTorrentActionKeys()
 	});
 }
 
-// `getStatusIcon` returns [icon, word]. The icon is only a CSS class; the
-// scheduler compares the Seeding and Downloading words, so those stay. An
-// allowlist of benign errors, so an unknown one stays an alarm.
+// `getStatusIcon` returns [icon, word]. Only the icon class changes: the scheduler
+// compares the words. Benign errors are allowlisted; unknown ones stay alarms.
 function draculaMinorError(torrent)
 {
 	// rutracker_check sets the flag for a release it believes was taken down.
@@ -2891,14 +2858,12 @@ function draculaStatusOverride()
 	};
 }
 
-/* Installed at file scope: the first list paints before allDone, and a row
-   keeps its icon until its data changes. The mobile plugin reads only the
-   word. */
+/* At file scope: the first list paints before allDone, and rows keep their icon
+   until their data changes. The mobile plugin reads only the word. */
 draculaStatusOverride();
 
-// With the toolbar hidden, upstream sets `#maincont` to the window height
-// less a literal 30, which leaves this theme's taller bar off screen, so the
-// bar is measured. `resizeTop` runs again with upstream's own setting.
+// With the toolbar hidden, upstream sizes `#maincont` to the window less 30, which
+// hides this taller bar, so the bar is measured; `resizeTop` reapplies `webui.vsplit`.
 function draculaMainContentHeight()
 {
 	var toolbar = document.getElementById("t");
@@ -2950,9 +2915,8 @@ function draculaShortViewport()
 	return window.innerHeight <= DRACULA_SHORT_VIEWPORT;
 }
 
-/* resizeTop floors the list at `webui.list_table_min_height`, which on a
-   phone leaves the panel no room and pins a drag. The setting is dropped for
-   the call only and never saved. */
+/* `webui.list_table_min_height` floors the list in resizeTop, which on a phone
+   squeezes the panel and pins drags; it is lifted for this call, never saved. */
 function draculaLowerListFloor()
 {
 	if(!window.theWebUI || typeof theWebUI.resizeTop !== "function")
@@ -2986,9 +2950,8 @@ function draculaTogglePanelFull()
 		theWebUI.resize();
 }
 
-/* Upstream's DnD binds mouse events only, and `DnD.start` refuses below
-   768px, so pointer events drive the same `onRun`. Capture keeps a drag alive
-   off the strip. */
+/* Upstream's DnD is mouse-only and `DnD.start` refuses below 768px, so pointer
+   events drive the same `onRun`; capture keeps a drag alive off the strip. */
 function draculaDragDivider(el, onMove, onSettle, onTap)
 {
 	if(!el)
@@ -3125,10 +3088,8 @@ function draculaTouchDividers()
 		draculaTogglePanelFull);
 }
 
-// Headings and widths, applied in the dxSTable.create hook below. The detail
-// tables keep upstream's proportions scaled to 1600px, widened where their
-// rows need it. The Tasks tab is registered from inside `_task`'s wrapper,
-// after the defaults are read here.
+// Headings and widths for the dxSTable.create hook. Detail tables take upstream's
+// proportions at 1600px, widened as rows need. Tasks registers later, from `_task`.
 var draculaColumns = {
 	fls: {
 		name: { width: "580px" },
@@ -3229,9 +3190,8 @@ function draculaAlignColumns(styles, aName)
 	}
 }
 
-// Upstream hardcodes the graph series colors. Resolved, because they reach a
-// canvas through flot's options. Hooked on rGraph, after both subclasses set
-// their datasets.
+// Upstream hardcodes the graph colors; they reach a canvas via flot's options, so
+// they are resolved. Hooked on rGraph, after both subclasses set their datasets.
 if(typeof rGraph !== "undefined")
 {
 	var draculaSeriesNames = {
@@ -3320,9 +3280,8 @@ dxSTable.prototype.renameColumnById = function(id, name)
    declared widths are read here first. */
 var draculaDeclaredWidths = {};
 
-/* On a fresh profile `panelClosed` answers `undefined`, and
-   `toggleAttribute("closed", undefined)` turns the attribute on, so every
-   section opens collapsed. Coerced to false here; the setting is not written. */
+/* Fresh profiles give `panelClosed` as `undefined`, which `toggleAttribute` reads
+   as on, so every section collapses. Coerced to false here and never written. */
 var draculaPanelsKept = false;
 
 function draculaKeepPanelsOpen()
@@ -3338,9 +3297,8 @@ function draculaKeepPanelsOpen()
 	};
 }
 
-/* The mobile plugin falls back to `plugin.theme` when no theme is stored, so
-   only that default is set. The mobile plugin wraps this theme's `config`
-   wrapper, so this runs before it reads the default. */
+/* The mobile plugin uses `plugin.theme` when no theme is stored, so only that is
+   set; it wraps this theme's `config` wrapper, so this runs first. */
 function draculaDarkByDefaultOnMobile()
 {
 	var mobile = window.thePlugins && typeof thePlugins.get === "function"
@@ -3349,9 +3307,8 @@ function draculaDarkByDefaultOnMobile()
 		mobile.theme = "dark";
 }
 
-/* The plugin gives every file entry one of two glyphs and writes the name as
-   a bare text node, so the kind class is added here. `..` is the plugin's
-   spelling of the way up. */
+/* The plugin gives each file one of two glyphs and its name as bare text, so the
+   kind class is added here. `..` is the plugin's way up. */
 function draculaMarkMobileFileIcons()
 {
 	var page = document.getElementById("detailsFilesPage");
@@ -3415,9 +3372,8 @@ function draculaMobileRatioAt(text, word)
 	return { start: start, length: raw.length, value: parseFloat(raw) };
 }
 
-/* The plugin rewrites the line whole on every change, so only lines without
-   the element are wrapped. A `<b>`, because the plugin's update selects
-   `span`. */
+/* The plugin rewrites the whole line on each change, so lines lacking the element
+   are wrapped, in `<b>`, since the plugin's update selects `span`. */
 function draculaMarkMobileRatios()
 {
 	var word = window.theUILang ? theUILang.Ratio : null;
@@ -3613,10 +3569,9 @@ function draculaListRequestEnded()
 
 var draculaDiskMeterWatched = false;
 
-/* The plugin writes the disk meter's color inline from an async handler, so
-   an observer recolors it and disconnects around its own write. Installed
-   from the settings page, once `mobile.html` has injected the element. */
-function draculaColourMobileDiskMeter()
+/* The plugin colors the disk meter inline from an async handler, so an observer
+   recolors it, paused around its own write; installed once `mobile.html` adds it. */
+function draculaColorMobileDiskMeter()
 {
 	if(draculaDiskMeterWatched)
 		return;
@@ -3803,9 +3758,8 @@ function draculaMarkMobileLineParts()
 	draculaMarkMobileSeparators();
 }
 
-/* The rows are not in the document when the first pass returns, so the
-   marks follow the rows. `marking` keeps the observer from seeing its own
-   writes. */
+/* Rows arrive after the first pass returns, so the marks follow them; `marking`
+   hides the observer's own writes from it. */
 var draculaMobileLinesWatched = false;
 
 function draculaWatchMobileLines()
@@ -3909,7 +3863,7 @@ function draculaMarkMobileLines()
 		var settings = mobile.showSettings;
 		mobile.showSettings = function()
 		{
-			draculaColourMobileDiskMeter();
+			draculaColorMobileDiskMeter();
 			return settings.apply(this, arguments);
 		};
 	}
@@ -3941,9 +3895,8 @@ function draculaMarkMobileLines()
 		};
 	}
 
-	/* Upstream's refresh reloads the whole page. `update(true)` rebuilds the
-	   rows, and `resetInterval` puts the core's chain back on its interval after
-	   an error. */
+	/* Upstream's refresh reloads the page. `update(true)` rebuilds the rows, and
+	   `resetInterval` restarts the core's chain after an error. */
 	if(typeof mobile.refresh === "function" && typeof mobile.update === "function")
 	{
 		mobile.refresh = function()
@@ -3956,9 +3909,8 @@ function draculaMarkMobileLines()
 	}
 }
 
-/* The bundled mono face is offered only once the page is known to be the
-   desktop: on a phone the log panel would fetch it before the mobile plugin
-   disables the theme. A timer runs after every plugin has been evaluated. */
+/* Offers the mono face only on a known desktop: on a phone the log panel fetches it
+   before the theme is disabled. The timer runs after every plugin is evaluated. */
 function draculaOfferBundledMono()
 {
 	setTimeout(function()
@@ -3970,10 +3922,8 @@ function draculaOfferBundledMono()
 
 draculaOfferBundledMono();
 
-/* The mobile plugin disables the theme and strips its sheets, so plugins.css
-   is put back at once instead of at `config` time. `injectCSS` adds a link on
-   every call, so the newest copy is kept, and an older one goes only once the
-   newer has applied. */
+/* The mobile plugin strips the theme's sheets, so plugins.css returns at once.
+   `injectCSS` adds a link per call; an older one goes once the newer applies. */
 function draculaHoldPluginsCss()
 {
 	var head = document.head;
@@ -4115,9 +4065,8 @@ dxSTable.prototype.create = function(ele, styles, aName)
 	draculaRepaintProgress(ele, this);
 }
 
-/* `colDragResize` stores the rendered width as the declared one; correcting
-   `movementX` keeps a drag one pixel for one. The event is rebuilt, since
-   `movementX` is read-only. Absent below 5.2.0. */
+/* `colDragResize` stores the rendered width as declared; a corrected `movementX`,
+   in a rebuilt event since it is read-only, keeps drags 1:1. Absent below 5.2.0. */
 if(typeof dxSTable.prototype.colDragResize === "function")
 {
 	plugin.draculaColDragResize = dxSTable.prototype.colDragResize;
@@ -4144,9 +4093,8 @@ function draculaTorrentNote(name, msg)
 	return note ? text + "\n" + note : text;
 }
 
-/* Upstream sets a row's title once, to the first column. Wrapped at
-   `setRowById`, which both paths run through, and written only when it
-   changes, since `setAttr` dirties the row. */
+/* Upstream sets a row's title once, to the first column. Wrapped at `setRowById`,
+   on both paths, and written only on change, since `setAttr` dirties the row. */
 // The Files tab marks every entry `Icon_File` or `Icon_Dir`, so the
 // extension is the only signal of kind.
 var DRACULA_FILE_KINDS = [

@@ -1,11 +1,9 @@
-/* Dracula Theme for ruTorrent — the icons
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - the icons
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
- * Imported by style.css and plugins.css. Pictures carry their own colors and
- * paint as `background-image`. Stencils carry none and paint through
- * `mask-image` with `currentColor`; a mask reads alpha, so the duotone backdrop
- * survives as a second tone.
+ * Imported by style.css and plugins.css. Pictures paint as `background-image`;
+ * stencils paint `currentColor` through `mask-image`, whose alpha keeps the duotone.
  */
 
 :root {
@@ -71,11 +69,11 @@
      below. */
   /* https://phosphoricons.com/?q=stop-circle (Orange) */
   --icon-status-stopped: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32Zm32,128H96V96h64Z' opacity='0.2' fill='%23FFB86C'/%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM160,88H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V96A8,8,0,0,0,160,88Zm-8,64H104V104h48Z' fill='%23FFB86C'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=circle (Comment — inactive/stopped) */
+  /* https://phosphoricons.com/?q=circle (Comment - inactive/stopped) */
   --icon-status-inactive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z' opacity='0.2' fill='%236272A4'/%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z' fill='%236272A4'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=caret-circle-up-down (Purple — active) */
+  /* https://phosphoricons.com/?q=caret-circle-up-down (Purple - active) */
   --icon-status-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z' opacity='0.2' fill='%23BD93F9'/%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM165.66,98.34a8,8,0,0,1-11.32,11.32L128,83.31l-26.34,26.35A8,8,0,0,1,90.34,98.34l32-32a8,8,0,0,1,11.32,0Zm0,48a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L128,172.69l26.34-26.35A8,8,0,0,1,165.66,146.34Z' fill='%23BD93F9'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=radio-button (Purple — all) */
+  /* https://phosphoricons.com/?q=radio-button (Purple - all) */
   --icon-status-all: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z' opacity='0.2' fill='%23BD93F9'/%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm0-144a56,56,0,1,0,56,56A56.06,56.06,0,0,0,128,72Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z' fill='%23BD93F9'/%3E%3C/svg%3E");
 
   /* File/directory icons */
@@ -87,19 +85,19 @@
   --icon-share: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,80H32V56a8,8,0,0,1,8-8H92.69a8,8,0,0,1,5.65,2.34Z' opacity='0.2' fill='%2350FA7B'/%3E%3Cpath d='M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Z' fill='%23F8F8F2'/%3E%3C/svg%3E");
 
   /* File-type icons, chosen from the name in init.js. */
-  /* https://phosphoricons.com/?q=arrow-fat-line-up (Comment — the parent entry is navigation, not content) */
+  /* https://phosphoricons.com/?q=arrow-fat-line-up (Comment - the parent entry is navigation, not content) */
   --icon-file-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,120H176v64H80V120H32l96-96Z' opacity='0.2' fill='%236272A4'/%3E%3Cpath d='M229.66,114.34l-96-96a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,32,128H72v56a8,8,0,0,0,8,8h96a8,8,0,0,0,8-8V128h40a8,8,0,0,0,5.66-13.66ZM176,112a8,8,0,0,0-8,8v56H88V120a8,8,0,0,0-8-8H51.31L128,35.31,204.69,112Zm8,104a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,216Z' fill='%236272A4'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=file-zip (Yellow — archive) */
+  /* https://phosphoricons.com/?q=file-zip (Yellow - archive) */
   --icon-file-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,88H152V32Z' opacity='0.2' fill='%23F1FA8C'/%3E%3Cpath d='M184,144H168a8,8,0,0,0-8,8v56a8,8,0,0,0,16,0v-8h8a28,28,0,0,0,0-56Zm0,40h-8V160h8a12,12,0,0,1,0,24Zm-48-32v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0ZM96,208a8,8,0,0,1-8,8H56a8,8,0,0,1-7-12l25.16-44H56a8,8,0,0,1,0-16H88a8,8,0,0,1,7,12L69.79,200H88A8,8,0,0,1,96,208ZM213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v72a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48v16a8,8,0,0,0,16,0V88A8,8,0,0,0,213.66,82.34ZM160,80V51.31L188.69,80Z' fill='%23F1FA8C'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=disc (Cyan — disc image) */
+  /* https://phosphoricons.com/?q=disc (Cyan - disc image) */
   --icon-file-disc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,128a96,96,0,1,1-28.12-67.88l-45.25,45.25h0A32,32,0,1,0,160,128Z' opacity='0.2' fill='%238BE9FD'/%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.2,96a39.77,39.77,0,0,0-5.84-14l34.23-34.24a87.54,87.54,0,0,1,20,48.28ZM152,128a24,24,0,1,1-24-24A24,24,0,0,1,152,128Zm-24,88A88,88,0,1,1,184.28,60.4L150,94.64A40,40,0,1,0,167.2,136h48.43A88.11,88.11,0,0,1,128,216Z' fill='%238BE9FD'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=film-strip (Purple — video) */
+  /* https://phosphoricons.com/?q=film-strip (Purple - video) */
   --icon-file-video: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M32,176H224v24a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8ZM216,48H40a8,8,0,0,0-8,8V80H224V56A8,8,0,0,0,216,48Z' opacity='0.2' fill='%23BD93F9'/%3E%3Cpath d='M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z' fill='%23BD93F9'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=music-notes (Green — audio) */
+  /* https://phosphoricons.com/?q=music-notes (Green - audio) */
   --icon-file-audio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,164a28,28,0,1,1-28-28A28,28,0,0,1,208,164ZM52,168a28,28,0,1,0,28,28A28,28,0,0,0,52,168Z' opacity='0.2' fill='%2350FA7B'/%3E%3Cpath d='M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z' fill='%2350FA7B'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=image (Pink — image) */
+  /* https://phosphoricons.com/?q=image (Pink - image) */
   --icon-file-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M224,56V178.06l-39.72-39.72a8,8,0,0,0-11.31,0L147.31,164,97.66,114.34a8,8,0,0,0-11.32,0L32,168.69V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z' opacity='0.2' fill='%23FF79C6'/%3E%3Cpath d='M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z' fill='%23FF79C6'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=file-text (Comment tint, foreground body — text and notes) */
+  /* https://phosphoricons.com/?q=file-text (Comment tint, foreground body - text and notes) */
   --icon-file-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,88H152V32Z' opacity='0.2' fill='%236272A4'/%3E%3Cpath d='M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z' fill='%23F8F8F2'/%3E%3C/svg%3E");
 
   /* Status bar icons */
@@ -152,11 +150,10 @@
   --icon-status-rss: var(--icon-rss);
   /* rss/init.js swaps to this icon for a disabled feed. */
   --icon-status-rss-dis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216,200H56V40A160,160,0,0,1,216,200Z' opacity='0.2' fill='%236272A4'/%3E%3Cpath d='M106.91,149.09A71.53,71.53,0,0,1,128,200a8,8,0,0,1-16,0,56,56,0,0,0-56-56,8,8,0,0,1,0-16A71.53,71.53,0,0,1,106.91,149.09ZM56,80a8,8,0,0,0,0,16A104,104,0,0,1,160,200a8,8,0,0,0,16,0A120,120,0,0,0,56,80Zm118.79,1.21A166.89,166.89,0,0,0,56,32a8,8,0,0,0,0,16A151,151,0,0,1,163.48,92.52,151,151,0,0,1,208,200a8,8,0,0,0,16,0A166.9,166.9,0,0,0,174.79,81.21ZM60,184a12,12,0,1,0,12,12A12,12,0,0,0,60,184Z' fill='%236272A4'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=folder (Orange) — a group of feeds */
+  /* https://phosphoricons.com/?q=folder (Orange) - a group of feeds */
   --icon-status-rss-group: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216,88V200a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6l27.74,20.8a8,8,0,0,0,4.8,1.6H208A8,8,0,0,1,216,88Z' opacity='0.2' fill='%23FFB86C'/%3E%3Cpath d='M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Z' fill='%23FFB86C'/%3E%3C/svg%3E");
-  /* https://phosphoricons.com/?q=magnifying-glass (Purple) — the sidebar's
-     saved searches. --icon-search is the same glyph in Comment for the toolbar,
-     where a muted control is wanted; a list row needs the row colour. */
+  /* https://phosphoricons.com/?q=magnifying-glass (Purple) - sidebar searches take
+     the row color; --icon-search is the muted Comment copy for the toolbar. */
   --icon-status-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z' opacity='0.2' fill='%23BD93F9'/%3E%3Cpath d='M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z' fill='%23BD93F9'/%3E%3C/svg%3E");
 
   /* Port status icons (plugins.css) */

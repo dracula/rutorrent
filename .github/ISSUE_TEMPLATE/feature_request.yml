@@ -9,7 +9,7 @@ body:
       value: >
         The theme is a skin: it changes how ruTorrent is drawn and how it is
         driven from a keyboard or a touch screen. It cannot add features to
-        ruTorrent itself — those belong
+        ruTorrent itself - those belong
         [upstream](https://github.com/Novik/ruTorrent/issues).
 
   - type: textarea
@@ -43,7 +43,7 @@ body:
         - Dialogs
         - Keyboard control
         - Phone or tablet layout
-        - Colours
+        - Colors
         - Somewhere else
     validations:
       required: true
@@ -59,9 +59,9 @@ body:
   - type: checkboxes
     id: palette
     attributes:
-      label: Colours
+      label: Colors
       options:
         - label: >
-            If this involves colour, I understand the theme only uses the
+            If this involves color, I understand the theme only uses the
             [Dracula palette](https://draculatheme.com/contribute) and cannot
-            introduce a colour outside it
+            introduce a color outside it

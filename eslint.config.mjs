@@ -10,7 +10,7 @@ export default [
 		ignores: ["node_modules/**", "tmp/**", "screenshots/**"],
 	},
 	{
-		// The shipped behaviour file: vanilla ES5 living in the shared global
+		// The shipped behavior file: vanilla ES5 living in the shared global
 		// scope of someone else's application, which is exactly the environment
 		// no-undef and no-unused-vars were written for.
 		files: ["Dracula/init.js"],
@@ -21,8 +21,8 @@ export default [
 			// newer syntax, so this is house style, not a compatibility bound.
 			ecmaVersion: 5,
 			sourceType: "script",
-			// Deliberately empty. Every global the file touches — ruTorrent's
-			// and the browser's alike — is declared in its own /* global */
+			// Deliberately empty. Every global the file touches - ruTorrent's
+			// and the browser's alike - is declared in its own /* global */
 			// block: one list, in the file it describes, visible to a reader
 			// and to any linter. Adding globals.browser here would duplicate
 			// that list (no-redeclare fires on all ten) and let it rot,
