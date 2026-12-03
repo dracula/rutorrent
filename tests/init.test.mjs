@@ -1,7 +1,5 @@
-// Unit tests for the pure functions in Dracula/init.js. ruTorrent splices the
-// file into a PHP response, so it cannot be a module: node:vm evaluates the
-// real file and reads the top-level functions off the sandbox. The
-// DOM-wrapping functions are not tested.
+// Pure functions of Dracula/init.js. ruTorrent inlines the file into PHP, so node:vm
+// runs the real file and reads its top-level functions. DOM wrappers are untested.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

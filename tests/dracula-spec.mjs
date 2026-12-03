@@ -1,7 +1,5 @@
-// The Dracula spec, copied from github.com/dracula/draculatheme.com
-// content/spec.mdx at the commit below, the same pin as in palette.css.
-// Raising the pin means replacing this table from the newer commit; never
-// edit it to make the palette pass.
+// The Dracula spec, from dracula/draculatheme.com content/spec.mdx at the commit
+// below, as pinned in palette.css. Raise the pin by recopying; never edit to pass.
 
 export const SPEC_COMMIT = "ab9840fc416836e1474b9a7d21522234af1eaddd";
 

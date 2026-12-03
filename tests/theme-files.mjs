@@ -6,9 +6,8 @@ import { dirname, join } from "node:path";
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const THEME = join(ROOT, "Dracula");
 
-// Read from the directory, so no sheet goes unchecked. A sheet missing from
-// `extra-files` in release-please-config.json keeps an old version, which
-// version.test.mjs catches.
+// Read from the directory, so no sheet goes unchecked; a sheet missing from
+// release-please `extra-files` keeps an old version, which version.test.mjs catches.
 export const SHEETS = readdirSync(THEME)
 	.filter((name) => name.endsWith(".css"))
 	.sort();
@@ -62,9 +61,8 @@ export function reachableFrom(entries) {
 	return [...seen];
 }
 
-// The selectors one sheet styles. The pattern takes everything before a `{`, so
-// an at-rule prelude and a declaration split across lines reach it too, and
-// neither of those is a selector.
+// The selectors one sheet styles. The pattern takes all before `{`, so at-rule
+// preludes and declarations split across lines reach it too; neither is a selector.
 function* selectorsIn(text) {
 	for (const m of withoutComments(text).matchAll(
 		/(?:^|[}\n])\s*([^{}@\n][^{}]*?)\s*\{/g,

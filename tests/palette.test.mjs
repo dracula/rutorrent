@@ -12,8 +12,7 @@ import {
 import { SPEC, SPEC_COMMIT } from "./dracula-spec.mjs";
 
 // --- Decimal copies of palette colors ---
-// Bootstrap's utilities take a bare `r, g, b`, so each triple copies a palette
-// color, and only this test keeps the two in step.
+// Bootstrap takes a bare `r, g, b`; this test keeps each triple equal to its color.
 
 const asTriple = (hex) =>
 	[0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
