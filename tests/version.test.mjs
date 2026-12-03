@@ -1,6 +1,5 @@
-// One version in many places: each file's header, the three stamped sheets,
-// init.js and the @import URLs. The five imported sheets stamp nothing at
-// runtime, so only these tests read their headers.
+// One version in many places: headers, the three stamped sheets, init.js and the
+// @import URLs. Five imported sheets stamp nothing at runtime; these tests read them.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
