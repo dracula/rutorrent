@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.2](https://github.com/dracula/rutorrent/compare/v0.4.1...v0.4.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* color the time stamp of a repeated log error ([#49](https://github.com/dracula/rutorrent/issues/49)) ([e4323c0](https://github.com/dracula/rutorrent/commit/e4323c08f6081b6e04aa74ffde74649fec2989ff))
+* **css:** let the Speed graph fill its tab ([#48](https://github.com/dracula/rutorrent/issues/48)) ([31ec8cb](https://github.com/dracula/rutorrent/commit/31ec8cb6fb42628f389f2f52006c907f5285a79c))
+* fit the Status column into the Trackers tab ([#46](https://github.com/dracula/rutorrent/issues/46)) ([c88e2fc](https://github.com/dracula/rutorrent/commit/c88e2fc0938d26c65d85c7ca2bdb987a02a7a0ff))
+
 ## [0.4.1](https://github.com/dracula/rutorrent/compare/v0.4.0...v0.4.1) (2026-11-28)
 
 
