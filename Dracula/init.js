@@ -3135,17 +3135,20 @@ var draculaColumns = {
 		percent: { text: "Progress", width: "290px" },
 		priority: { width: "235px" }
 	},
+	// Upstream adds Status only when rTorrent reports tracker status, and the
+	// eleven columns then share the same 1600px.
 	trk: {
-		name: { width: "400px" },
-		type: { width: "120px" },
-		enabled: { width: "120px" },
-		group: { width: "120px" },
-		seeds: { width: "120px" },
-		peers: { width: "120px" },
-		downloaded: { width: "160px" },
-		last: { width: "170px" },
-		interval: { width: "160px" },
-		private: { width: "110px" }
+		name:       { width: "400px", withStatus: "330px" },
+		type:       { width: "120px", withStatus: "100px" },
+		enabled:    { width: "120px", withStatus: "100px" },
+		group:      { width: "120px", withStatus: "100px" },
+		seeds:      { width: "120px", withStatus: "100px" },
+		peers:      { width: "120px", withStatus: "100px" },
+		downloaded: { width: "160px", withStatus: "135px" },
+		last:       { width: "170px", withStatus: "140px" },
+		interval:   { width: "160px", withStatus: "135px" },
+		private:    { width: "110px", withStatus: "100px" },
+		status:     { width: "260px" }
 	},
 	prs: {
 		name: { width: "150px" },
@@ -4045,13 +4048,15 @@ if(typeof theWebUI !== "undefined" && typeof theWebUI.config === "function")
 }
 
 /* ruTorrent writes the whole profile back on every drag, so a saved width
-   equal to the declaration was never chosen. */
-function draculaUserSizedColumn(saved, index, declared)
+   equal to upstream's declaration or to one of the theme's was never chosen. */
+function draculaUserSizedColumn(saved, index, declared, own)
 {
 	if(!saved || index >= saved.length || saved[index] <= 4)
 		return false;
-	var upstream = parseInt(declared, 10);
-	return !(upstream > 0 && saved[index] === upstream);
+	return [declared].concat(own || []).every(function(width)
+	{
+		return parseInt(width, 10) !== saved[index];
+	});
 }
 
 function draculaPatchColumns(styles, aName)
@@ -4061,6 +4066,10 @@ function draculaPatchColumns(styles, aName)
 		return;
 	var saved = theWebUI.settings["webui." + aName + ".colwidth"];
 	var declared = draculaDeclaredWidths[aName];
+	var withStatus = styles.some(function(style)
+	{
+		return style.id === "status";
+	});
 	for(var i = 0; i < styles.length; i++)
 	{
 		var col = patch[styles[i].id];
@@ -4068,13 +4077,14 @@ function draculaPatchColumns(styles, aName)
 			continue;
 		if(col.text)
 			styles[i].text = col.text;
-		if(!col.width ||
-			draculaUserSizedColumn(saved, i, declared && declared[i]))
+		var width = withStatus && col.withStatus || col.width;
+		if(!width || draculaUserSizedColumn(saved, i, declared && declared[i],
+			[col.width, col.withStatus]))
 			continue;
-		styles[i].width = col.width;
+		styles[i].width = width;
 		// `config()` runs after this, so only the profile keeps a width set here.
 		if(saved && i < saved.length)
-			saved[i] = parseInt(col.width, 10);
+			saved[i] = parseInt(width, 10);
 	}
 }
 

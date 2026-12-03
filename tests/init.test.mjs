@@ -283,6 +283,43 @@ test("draculaUserSizedColumn: only a width unlike the declaration is the user's"
 	// A declaration that cannot be read leaves the column alone.
 	assert.equal(theme.draculaUserSizedColumn([80], 0, undefined), true);
 	assert.equal(theme.draculaUserSizedColumn([80], 0, "auto"), true);
+	// Saved what the theme declares, with or without the Status column.
+	assert.equal(
+		theme.draculaUserSizedColumn([400], 0, "200px", ["400px", "330px"]),
+		false,
+	);
+	assert.equal(
+		theme.draculaUserSizedColumn([330], 0, "200px", ["400px", "330px"]),
+		false,
+	);
+	assert.equal(
+		theme.draculaUserSizedColumn([309], 0, "200px", ["400px", "330px"]),
+		true,
+	);
+});
+
+// Upstream drops the Status column when rTorrent reports no tracker status.
+test("draculaPatchColumns fits the tracker columns into 1600px, Status or not", () => {
+	const ids = [
+		"name",
+		"type",
+		"enabled",
+		"group",
+		"seeds",
+		"peers",
+		"downloaded",
+		"last",
+		"interval",
+		"private",
+	];
+	const total = (styles) =>
+		styles.reduce((sum, style) => sum + parseInt(style.width, 10), 0);
+	const without = ids.map((id) => ({ id, width: "60px" }));
+	theme.draculaPatchColumns(without, "trk");
+	assert.equal(total(without), 1600);
+	const withStatus = [...ids, "status"].map((id) => ({ id, width: "60px" }));
+	theme.draculaPatchColumns(withStatus, "trk");
+	assert.equal(total(withStatus), 1600);
 });
 
 test("draculaIconKind: only tracklabels URLs classify, and by their parameter", () => {
