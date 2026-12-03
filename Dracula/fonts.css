@@ -1,10 +1,9 @@
-/* Dracula Theme for ruTorrent — the typefaces
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - the typefaces
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
- * Imported by style.css and plugins.css: the mobile plugin disables the theme
- * plugin, so style.css never loads there. JetBrains Mono stays in style.css,
- * desktop only. The src paths are relative to this file.
+ * Imported by style.css and plugins.css: style.css never loads under the mobile
+ * plugin. JetBrains Mono stays in style.css, desktop only; src is file-relative.
  */
 
 :root {

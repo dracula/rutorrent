@@ -1,5 +1,5 @@
-/* Dracula Theme for ruTorrent — table styles
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - table styles
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  */
 
@@ -34,9 +34,8 @@
   background-color: var(--col-resize-sep-bg-color);
 }
 
-/* No rule may give this table a width: a column drag stores the rendered width
-   as the declared one, so a sized table feeds the drag its own output.
-   `separate`, because collapsing leaves the heading half a pixel taller. */
+/* No width: column drags store the rendered width as declared, so a sized table
+   feeds them its own output. `separate`: `collapse` adds 0.5px to the heading. */
 .stable table {
   border-collapse: separate;
   border-spacing: 0;
@@ -241,9 +240,8 @@ body.compact .stable thead td div {
 .Status_Checking { background-image: var(--icon-status-checking); background-position: center; }
 .Status_RSS { background-image: var(--icon-status-rss); background-position: center; }
 
-/* Status_Warning and Status_Stopped come from the getStatusIcon wrap in
-   init.js. Plugins reuse .Status_Error for their own tables, so the benign half
-   of the error bit takes a class of its own. */
+/* Classes from the getStatusIcon wrap in init.js. Plugins reuse .Status_Error, so
+   the benign half of the error bit takes .Status_Warning instead. */
 .Status_Warning { background-image: var(--icon-warning); background-position: center; }
 
 /* Stopped and Paused paint `color` through a mask: Comment on a plain row,

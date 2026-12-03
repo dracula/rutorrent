@@ -2,7 +2,7 @@
   "name": "rutorrent-dracula-theme",
   "version": "0.4.1",
   "private": true,
-  "description": "Development tooling for the Dracula theme for ruTorrent. Nothing here ships — the theme is the Dracula/ folder, copied into ruTorrent as it is.",
+  "description": "Development tooling for the Dracula theme for ruTorrent. Nothing here ships - the theme is the Dracula/ folder, copied into ruTorrent as it is.",
   "license": "MIT",
   "scripts": {
     "test": "node --test",

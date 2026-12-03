@@ -1,5 +1,5 @@
-/* Dracula Theme for ruTorrent — plugin styles
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - plugin styles
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
  * ruTorrent links this sheet twice, at indices 30 and 31, so every rule here
@@ -225,9 +225,8 @@
   background-image: var(--icon-port-open);
 }
 
-/* check_port hides a segment with jQuery's `.hide()`, an inline
-   `display: none`, but the segments carry Bootstrap's !important `d-lg-block`.
-   `:empty` marks a hidden one, and only !important outranks !important. */
+/* Bootstrap's !important `d-lg-block` beats check_port's inline `.hide()`, so
+   `:empty` marks a hidden segment and !important hides it. */
 #port-pane #port-ip-separator:empty,
 #port-pane .port-ip-text-segment:empty {
   display: none !important;
@@ -364,10 +363,8 @@ panel-label[data-dracula-blank="tracker"]::part(icon) {
 
 /* === Dialog Header Icons === */
 
-/* Here because this sheet loads last, so equal specificity wins on order.
-   Below 5.1.0 upstream writes `div#tadd-header` and
-   `div#dlgHelp div.dlg-header`, so each selector names the dialog and the
-   header. */
+/* This sheet loads last. Below 5.1.0 upstream writes `div#tadd-header` and
+   `div#dlgHelp div.dlg-header`, so each selector names both dialog and header. */
 
 /* Add Torrent */
 div.dlg-window div#tadd-header {
@@ -502,9 +499,8 @@ ul#rlsul > li input.TextboxFocus,
 
 /* === Plugin Dialog Geometry === */
 
-/* Upstream's `min-width: 600px` clips the options of both Rules Manager
-   windows. `div#` matches the selector in extratio.css, which a bare id loses
-   to. */
+/* Upstream's `min-width: 600px` clips both Rules Manager windows. `div#` matches
+   the selector in extratio.css; a bare id loses to it. */
 @media (min-width: 768px) {
   #dlgEditRules {
     min-width: min(784px, 92vw);

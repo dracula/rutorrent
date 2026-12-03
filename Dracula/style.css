@@ -1,5 +1,5 @@
-/* Dracula Theme for ruTorrent — main styles
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - main styles
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
  * Color Palette: Dracula Classic
@@ -590,9 +590,8 @@ div#VDivider {
   touch-action: none;
 }
 
-/* Upstream binds the divider drag to mouse events, and `DnD.start` refuses to
-   run below 768px. draculaTouchDividers handles touch; this gives a finger a
-   grip. */
+/* Upstream drags dividers by mouse only, and `DnD.start` stops below 768px.
+   draculaTouchDividers handles touch; this gives a finger a grip. */
 @media (pointer: coarse) {
   div#HDivider,
   div#VDivider {
@@ -1297,9 +1296,8 @@ div#dlgHelp {
   font-variant-numeric: tabular-nums;
 }
 
-/* The background lives in plugins.css, which loads after the plugins that
-   paint this bar. Below 5.2.0 upstream positions the bar absolutely and
-   reserves a literal 25px for it. */
+/* The background is in plugins.css, after the plugins that paint this bar. Below
+   5.2.0 upstream positions the bar absolutely and reserves a literal 25px. */
 #StatusBar {
   display: flex;
   justify-content: space-between;
@@ -1505,9 +1503,8 @@ div#dlgHelp {
 #StatusBar #st_fd { margin-left: 0; }
 #StatusBar #st_fd .stval { min-width: 0; }
 
-/* Below upstream's `lg` line the reporting cells collapse to their icon. A tap
-   opens the reading, through upstream's `theStatusTip` from 5.3.17, and
-   draculaStatusCellPopovers below it. */
+/* Below `lg` the reporting cells shrink to their icon. Taps open the reading via
+   `theStatusTip` from 5.3.17, and via draculaStatusCellPopovers below it. */
 @media (max-width: 991.98px) {
   #meter-disk-holder,
   #meter-cpu-holder {

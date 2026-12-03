@@ -1,13 +1,9 @@
-/* Dracula Theme for ruTorrent — the palette
- * Version 0.4.1 · built against ruTorrent 5.3   # x-release-please-version
+/* Dracula Theme for ruTorrent - the palette
+ * Version 0.4.1   # x-release-please-version
  * https://draculatheme.com
  *
- * Imported by style.css and plugins.css: the mobile plugin disables the theme
- * plugin, so style.css never loads there.
- *
- * The values are the spec's, github.com/dracula/draculatheme.com
- * content/spec.mdx at ab9840fc416836e1474b9a7d21522234af1eaddd.
- * tests/dracula-spec.mjs holds the same table.
+ * Imported by style.css and plugins.css. Values: draculatheme.com content/spec.mdx
+ * at ab9840fc416836e1474b9a7d21522234af1eaddd; tests/dracula-spec.mjs holds them too.
  */
 
 :root {
@@ -63,9 +59,8 @@
   --functional-cyan: #0081d6;
   --functional-purple: #815cd6;
 
-  /* Derived roles, not in the spec: the ends of the progress bar. init.js
-     resolves them through an element, because upstream's color parser does not
-     read `color(srgb ...)`. */
+  /* Progress bar ends, derived, not in the spec. init.js resolves them through an
+     element: upstream's color parser does not read `color(srgb ...)`. */
   --dracula-progress-start: color-mix(
     in srgb,
     var(--dracula-purple) 35%,
