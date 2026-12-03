@@ -6,7 +6,7 @@
 
 ## Features
 
-Beyond the palette, this theme adds full keyboard control, vector icons, consistent row heights across every list, and bundled fonts. See the complete list in [FEATURES.md](./FEATURES.md).
+Beyond the palette, the theme adds keyboard control, vector icons, one row height for every list and bundled fonts. [FEATURES.md](./FEATURES.md) has the full list.
 
 ## Requirements
 

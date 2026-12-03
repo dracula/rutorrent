@@ -32,4 +32,4 @@ Download [`Dracula.tar.gz`](https://github.com/dracula/rutorrent/releases/latest
 
 Pull or download the latest release, copy the new `Dracula` folder over the installed one, and reload ruTorrent.
 
-If the theme still looks unchanged, your browser is likely serving cached stylesheets. ruTorrent versions theme assets with its own release number, so the asset URLs do not change when this theme is updated, and a hard reload might not fetch them. Open ruTorrent in a private window or clear the site's cache.
+If ruTorrent still shows the old version, the browser is using cached stylesheets: their addresses do not change when only the theme changes. Open ruTorrent in a private window or clear the site's cache.
