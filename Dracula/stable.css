@@ -100,8 +100,11 @@ body.compact .stable thead td div {
   padding: 0 6px;
 }
 
+/* The rows have a fixed height here, so upstream's `line-height: 1.35` only
+   moves the text inside its cell. */
 .stable tbody td div {
   height: 19px;
+  line-height: normal;
 }
 
 .stable tbody td .meter-value {
