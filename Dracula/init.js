@@ -2737,7 +2737,9 @@ plugin.allDone = function()
 	draculaFixHiddenToolbarHeight();
 	draculaTouchDividers();
 	draculaTorrentActionKeys();
-	draculaCheckVersions();
+	// The stamps live in the sheets, and `allDone` can run before plugins.css
+	// has loaded.
+	draculaWhenSheetsSettle(draculaCheckVersions);
 }
 
 // Five torrent actions on bare letters, since the Ctrl ones are taken. Off while
@@ -3980,9 +3982,9 @@ function draculaHoldPluginsCss()
 
 draculaHoldPluginsCss();
 
-/* Calls back once style.css, stable.css and plugins.css have all loaded. The
-   theme plugin adds plugins.css from `theWebUI.config`, after this file runs. */
-function draculaWhenSheetsLoad(callback)
+/* Calls back once style.css, stable.css and plugins.css have each loaded or
+   failed; the theme plugin adds plugins.css later, in `theWebUI.config`. */
+function draculaWhenSheetsSettle(callback)
 {
 	var head = document.head;
 	if(!head || !head.children || typeof MutationObserver !== "function")
@@ -3991,27 +3993,34 @@ function draculaWhenSheetsLoad(callback)
 	var ours = /\/themes\/[^/]+\/(style|stable|plugins)\.css(\?|$)/;
 	var observer = null;
 	var done = false;
+	var failed = [];
+
+	function fail(event)
+	{
+		failed.push(event.target);
+		check();
+	}
 
 	function check()
 	{
 		if(done)
 			return;
-		var loaded = {};
+		var settled = {};
 		for(var i = 0; i < head.children.length; i++)
 		{
 			var el = head.children[i];
 			var match = el.tagName === "LINK" && ours.exec(el.getAttribute("href") || "");
 			if(!match)
 				continue;
-			if(el.sheet)
-				loaded[match[1]] = true;
+			if(el.sheet || failed.indexOf(el) >= 0)
+				settled[match[1]] = true;
 			else
 			{
 				el.addEventListener("load", check, { once: true });
-				el.addEventListener("error", check, { once: true });
+				el.addEventListener("error", fail, { once: true });
 			}
 		}
-		if(!loaded.style || !loaded.stable || !loaded.plugins)
+		if(!settled.style || !settled.stable || !settled.plugins)
 			return;
 		done = true;
 		observer.disconnect();
@@ -4036,7 +4045,7 @@ function draculaRelayoutWhenStyled()
 		laidOut = true;
 		return resize.apply(this, arguments);
 	};
-	draculaWhenSheetsLoad(function()
+	draculaWhenSheetsSettle(function()
 	{
 		if(laidOut)
 			theWebUI.resize();
