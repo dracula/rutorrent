@@ -1034,6 +1034,14 @@ function draculaWatchDialogs()
 	theDialogManager.show = function(id)
 	{
 		var opener = document.activeElement;
+		// From 5.3.29 `dlgHelp` is built on its first `show`, so the keys go in
+		// before upstream centers it.
+		if(id === "dlgHelp")
+		{
+			if(typeof theDialogManager.ensure === "function")
+				theDialogManager.ensure(id);
+			draculaFillKeyHelp();
+		}
 		var result = show.apply(this, arguments);
 		var dlg = document.getElementById(id);
 		if(!dlg)
@@ -2721,7 +2729,6 @@ plugin.allDone = function()
 	draculaWatchDialogs();
 	draculaLiftDialogs();
 	draculaToolbarMenusToggle();
-	draculaFillKeyHelp();
 	draculaFixToolbarSeparators();
 	draculaShortenMenuLabels();
 	draculaWatchSearchSource();
