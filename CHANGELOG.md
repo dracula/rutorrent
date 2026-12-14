@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.3](https://github.com/dracula/rutorrent/compare/v0.4.2...v0.4.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* check the sheet versions once the sheets load ([#61](https://github.com/dracula/rutorrent/issues/61)) ([969857f](https://github.com/dracula/rutorrent/commit/969857f7f557c012436d1d3dccf426b3a283cb4f))
+* **css:** give list cells a normal line height ([#60](https://github.com/dracula/rutorrent/issues/60)) ([0ab960a](https://github.com/dracula/rutorrent/commit/0ab960a4bd3331e23af276484d42e9949a6f7d04))
+* lay out the page again once the sheets load ([#57](https://github.com/dracula/rutorrent/issues/57)) ([d11ef5a](https://github.com/dracula/rutorrent/commit/d11ef5a235c0cf336527f2afa39722fd6d43e8ee))
+* list the theme's keys in the F1 dialog ([#59](https://github.com/dracula/rutorrent/issues/59)) ([1d88a2c](https://github.com/dracula/rutorrent/commit/1d88a2c0fbdf95b2f305c760b443c214a2c80c56))
+
 ## [0.4.2](https://github.com/dracula/rutorrent/compare/v0.4.1...v0.4.2) (2026-12-03)
 
 
