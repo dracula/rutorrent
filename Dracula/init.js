@@ -3973,6 +3973,71 @@ function draculaHoldPluginsCss()
 
 draculaHoldPluginsCss();
 
+/* Calls back once style.css, stable.css and plugins.css have all loaded. The
+   theme plugin adds plugins.css from `theWebUI.config`, after this file runs. */
+function draculaWhenSheetsLoad(callback)
+{
+	var head = document.head;
+	if(!head || !head.children || typeof MutationObserver !== "function")
+		return;
+
+	var ours = /\/themes\/[^/]+\/(style|stable|plugins)\.css(\?|$)/;
+	var observer = null;
+	var done = false;
+
+	function check()
+	{
+		if(done)
+			return;
+		var loaded = {};
+		for(var i = 0; i < head.children.length; i++)
+		{
+			var el = head.children[i];
+			var match = el.tagName === "LINK" && ours.exec(el.getAttribute("href") || "");
+			if(!match)
+				continue;
+			if(el.sheet)
+				loaded[match[1]] = true;
+			else
+			{
+				el.addEventListener("load", check, { once: true });
+				el.addEventListener("error", check, { once: true });
+			}
+		}
+		if(!loaded.style || !loaded.stable || !loaded.plugins)
+			return;
+		done = true;
+		observer.disconnect();
+		callback();
+	}
+
+	observer = new MutationObserver(check);
+	observer.observe(head, { childList: true });
+	check();
+}
+
+/* `initFinish` lays the page out once, and the theme's sheets can apply after
+   it; `show()` lays it out again only before 5.3.29. */
+function draculaRelayoutWhenStyled()
+{
+	if(!window.theWebUI || typeof theWebUI.resize !== "function")
+		return;
+	var laidOut = false;
+	var resize = theWebUI.resize;
+	theWebUI.resize = function()
+	{
+		laidOut = true;
+		return resize.apply(this, arguments);
+	};
+	draculaWhenSheetsLoad(function()
+	{
+		if(laidOut)
+			theWebUI.resize();
+	});
+}
+
+draculaRelayoutWhenStyled();
+
 if(typeof theWebUI !== "undefined" && typeof theWebUI.config === "function")
 {
 	plugin.draculaConfig = theWebUI.config;
